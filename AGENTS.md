@@ -4,11 +4,11 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot).
 
 ## Setup
 
-Requires Go 1.23+ and [golangci-lint](https://golangci-lint.run/). If missing:
+Requires Go 1.24+ and [golangci-lint](https://golangci-lint.run/). If missing:
 
 ```bash
 brew install go golangci-lint
-# or: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+# or: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 ```
 
 Then:
@@ -41,7 +41,7 @@ CI runs `make test` and `make lint`. Both must pass.
 
 ## Conventions
 
-- Go 1.23+. Use modern features: range-over-func, generics where they help.
+- Go 1.24+. Use modern features: range-over-func, generics where they help.
 - Standard layout: `cmd/<name>/main.go` for binaries, `internal/` for
   private packages. Public packages at repo root only when intentional.
 - Errors: wrap with `fmt.Errorf("context: %w", err)`. Use `errors.Is` /
