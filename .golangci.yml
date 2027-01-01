@@ -1,12 +1,6 @@
-run:
-  timeout: 3m
-
+version: "2"
 linters:
   enable:
-    - errcheck
-    - govet
-    - ineffassign
-    - staticcheck
     - bodyclose
     - errorlint
     - gocritic
@@ -15,27 +9,42 @@ linters:
     - revive
     - unconvert
     - unparam
-
-linters-settings:
-  govet:
-    enable-all: true
-  revive:
+  settings:
+    govet:
+      enable-all: true
+    revive:
+      rules:
+        - name: exported
+          severity: warning
+        - name: file-length-limit
+          arguments:
+            - maxLines: 300
+          severity: error
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
     rules:
-      - name: exported
-        severity: warning
-      - name: file-length-limit
-        arguments:
-          - maxLines: 300
-        severity: error
-
-issues:
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - gosec
-    - path: ".*\\.pb\\.go"
-      linters:
-        - revive
-    - path: ".*_gen\\.go"
-      linters:
-        - revive
+      - linters:
+          - gosec
+        path: _test\.go
+      - linters:
+          - revive
+        path: .*\.pb\.go
+      - linters:
+          - revive
+        path: .*_gen\.go
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

@@ -41,7 +41,7 @@ Requires Go 1.24+ and [golangci-lint](https://golangci-lint.run/):
 
 ```bash
 brew install go golangci-lint
-# or: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+# or: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 ```
 
 Then:
@@ -85,7 +85,7 @@ make release-dry
 
 | Check | Tool |
 |-------|------|
-| Tests (Go 1.23 + 1.24) | `go test -race` |
+| Tests (Go 1.24) | `go test -race` |
 | Lint | golangci-lint |
 | Coverage | Codecov |
 | Releases | GoReleaser |
